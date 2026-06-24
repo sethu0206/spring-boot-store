@@ -1,0 +1,1 @@
+ALTER TABLE store_api.users ADD `role` varchar(20) NULL;
