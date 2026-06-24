@@ -1,0 +1,23 @@
+package com.myspringbootapp.store.mapper;
+
+import com.myspringbootapp.store.dto.OrderProductDto;
+import com.myspringbootapp.store.dto.ProductDto;
+import com.myspringbootapp.store.dto.RegisterProduct;
+import com.myspringbootapp.store.entities.Product;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+
+@Mapper(componentModel = "spring")
+public interface ProductMapper {
+   @Mapping(target ="categoryId",source="category.id" )
+    ProductDto toDto(Product product);
+
+    OrderProductDto toOrderDto(Product product);
+
+   Product toProduct(RegisterProduct request);
+
+    @Mapping(target="id",ignore = true)
+    void update(ProductDto productDto, @MappingTarget Product product);
+}
+
